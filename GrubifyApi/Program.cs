@@ -1,6 +1,14 @@
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Send requests, exceptions, dependencies, ILogger logs and runtime metrics to Application Insights.
+// Enabled only when APPLICATIONINSIGHTS_CONNECTION_STRING is set, so local runs work without it.
+if (!string.IsNullOrWhiteSpace(builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"]))
+{
+    builder.Services.AddOpenTelemetry().UseAzureMonitor();
+}
 
 // Add services to the container.
 builder.Services.AddControllers();
